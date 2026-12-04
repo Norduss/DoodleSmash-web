@@ -1,0 +1,7 @@
+{
+  "name": "tennis-vr-web",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs"
+  }
+}

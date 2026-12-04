@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doodle Smash | Tenis en otra órbita</title>
+  <meta name="description" content="Un proyecto estudiantil de tenis en realidad virtual. Personaliza tu personaje, juega contra un bot o comparte una partida en la Tierra, la Luna y Marte.">
+  <meta name="site-kind" content="gaming">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#201239">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Doodle Smash | Tenis en otra órbita">
+  <meta property="og:description" content="De una nave espacial a la cancha. Conoce el juego y el proyecto estudiantil detrás de Doodle Smash.">
+  <link rel="icon" href="assets/images/logos/mascota-icono.png" type="image/png">
+  <link rel="preload" href="assets/images/portada.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/geo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="Doodle Smash, inicio"><img class="nav__mascot" src="assets/images/logos/mascota-icono.png" width="1355" height="1161" alt=""><span translate="no">Doodle Smash</span></a>
+    <nav class="nav__links" id="main-nav" aria-label="Navegación principal">
+      <div class="nav__item"><a class="nav__link" href="#proyecto">El proyecto</a></div>
+      <div class="nav__item"><a class="nav__link" href="#destinos">Destinos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#modos">Modos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#galeria">Gameplay</a></div>
+      <div class="nav__item"><a class="nav__link" href="#equipo">El equipo</a></div>
+    </nav>
+    <a class="nav-gameplay" href="#galeria">El juego</a><button class="nav__toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero space-hero" id="inicio" aria-labelledby="hero-h">
+    <canvas class="starfield" aria-hidden="true"></canvas>
+    <div class="wrap orbit-hero">
+      <div class="orbit-art">
+        <div class="orbit-path orbit-path--wide" aria-hidden="true"></div>
+        <div class="orbit-path orbit-path--tall" aria-hidden="true"></div>
+        <h1 class="orbit-title" id="hero-h" translate="no"><img src="assets/images/logos/doodle-smash-hero.png" width="1774" height="887" alt="Doodle Smash"></h1>
+        <img class="orbit-moon" src="assets/images/moon.webp" width="120" height="120" alt="">
+        <img class="orbit-earth" src="assets/images/earth.webp" width="800" height="800" alt="">
+        <img class="orbit-mars" src="assets/images/mars.webp" width="160" height="160" alt="">
+      </div>
+      <div class="hero-copy">
+        <p class="orbit-lead">Tenis en realidad virtual. Juega contra un bot o reta a otra persona en la Tierra, la Luna o Marte.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#proyecto">Conocer el juego</a>
+          <a class="hero-link" href="#destinos">Explorar destinos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyecto" aria-labelledby="project-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="project-h">De la nave a la cancha.</h2></div>
+      <div class="project-grid">
+        <div class="project-copy"><p class="lead">Todo empieza a bordo de una nave espacial.</p><p>Elige un personaje, cambia su color y prepara la partida. Después, decide dónde jugar y si prefieres enfrentarte al bot o compartir la cancha con otra persona.</p><div class="facts"><div><span class="t-stat">3</span><span>destinos para jugar</span></div><div><span class="t-stat">2</span><span>modos de juego</span></div></div><a class="link" href="#destinos">Ver los destinos</a></div>
+        <figure class="project-shot"><img srcset="assets/images/world-small.webp 640w, assets/images/world.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" src="assets/images/world.webp" width="1600" height="900" alt="El universo cartoon de Doodle Smash visto desde una de sus canchas" loading="lazy" data-source="client" data-subject="Entorno espacial del juego"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section destinations" id="destinos" aria-labelledby="destinations-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="destinations-h">Tres destinos.</h2><p>Tierra, Luna o Marte. Elige el escenario de tu próxima partida.</p></div>
+      <div class="destination-grid">
+        <div class="destination-info">
+          <div class="tabs planet-tabs" role="tablist" aria-label="Elegir destino">
+            <button id="tab-earth" role="tab" type="button" aria-selected="true" aria-controls="panel-earth" tabindex="0">Tierra</button>
+            <button id="tab-moon" role="tab" type="button" aria-selected="false" aria-controls="panel-moon" tabindex="-1">Luna</button>
+            <button id="tab-mars" role="tab" type="button" aria-selected="false" aria-controls="panel-mars" tabindex="-1">Marte</button>
+          </div>
+          <div class="destination-panels">
+            <div id="panel-earth" role="tabpanel" aria-labelledby="tab-earth" tabindex="0"><h3>De vuelta a casa.</h3><p>Juega en la Tierra, uno de los tres escenarios disponibles desde la nave.</p></div>
+            <div id="panel-moon" role="tabpanel" aria-labelledby="tab-moon" tabindex="0" hidden><h3>Una cancha lunar.</h3><p>Elige la Luna como fondo de tu encuentro y juega entre las estrellas.</p></div>
+            <div id="panel-mars" role="tabpanel" aria-labelledby="tab-mars" tabindex="0" hidden><h3>Destino al planeta rojo.</h3><p>Lleva el encuentro a Marte y disfruta del tenis en otro entorno visual.</p></div>
+          </div>
+          <p class="destination-note">El entorno cambia. Las mecánicas de tenis se mantienen.</p>
+        </div>
+        <div class="planet-stage" data-destination="earth"><div class="orbit-lines" aria-hidden="true"></div><img id="planet-image" src="assets/images/earth.webp" alt="La Tierra vista desde el espacio" width="800" height="800" loading="lazy" data-source="NASA" data-subject="Representación astronómica del destino Tierra"><span class="planet-name" aria-hidden="true">Tierra</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modos" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="section-head modes-heading"><h2 id="modes-h">Elige a tu rival.</h2><p>Una partida contra el bot o un encuentro entre dos jugadores con gafas VR.</p></div>
+      <div class="mode-grid">
+        <article class="mode-card tile"><div class="mode-copy"><h3>Solitario</h3><p>Juega contra un bot desde el entorno que elijas.</p></div><figure><img srcset="assets/images/court-small.webp 640w, assets/images/court.webp 1600w" sizes="(max-width: 639px) 520px, (max-width: 1023px) calc(100vw - 96px), 50vw" src="assets/images/court.webp" width="1600" height="900" loading="lazy" alt="Vista en primera persona de la raqueta y la cancha de Doodle Smash" data-source="client" data-subject="Partida de tenis en VR"></figure></article>
+        <article class="mode-card tile"><div class="mode-copy"><h3>Multijugador</h3><p>Entra a una sala y comparte una partida con otra persona que tenga gafas VR.</p></div><figure><img srcset="assets/images/playtest-2-small.webp 640w, assets/images/playtest-2.webp 1200w" sizes="(max-width: 639px) 520px, (max-width: 1023px) calc(100vw - 96px), 50vw" src="assets/images/playtest-2.webp" width="1200" height="675" loading="lazy" alt="Dos personas con gafas de realidad virtual durante una demostración del proyecto" data-source="client" data-subject="Demostración con dos usuarios VR"></figure></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gameplay-scene" id="galeria" aria-labelledby="gallery-h">
+    <video class="gameplay-background" muted loop playsinline preload="none" poster="assets/images/rally.webp" data-src="assets/videos/gameplay.mp4" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+    <div class="wrap gameplay-copy">
+      <h2 id="gallery-h">En la cancha</h2>
+      <p>Así se ve una partida desde el visor. Sigue la pelota, mide el golpe y devuelve el saque con la raqueta virtual.</p>
+      <a class="btn btn--primary" href="#equipo">Conocer al equipo</a>
+    </div>
+  </section>
+
+  <section class="section team mission-team" id="equipo" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="team-h">El equipo</h2><p>Estudiantes y docente detrás de Doodle Smash.</p></div>
+      <div class="crew-stack" id="team-intro">
+        <article class="crew-card">
+          <div><h3>Dirección del proyecto</h3></div>
+          <div class="crew-portrait-space" aria-hidden="true"></div>
+        </article>
+        <article class="crew-card">
+          <div>
+            <p class="crew-role">Integrante</p>
+            <h3>Steven Franco</h3>
+            <p>Diseñó los personajes y configuró sus rigs con cinemática inversa (IK) para que sus movimientos se generaran de forma procedural a partir del seguimiento de los periféricos de realidad virtual. Diseñó e implementó el menú de inicio y la selección de personajes y colores. También participó en las pruebas de calidad (QA).</p>
+          </div>
+          <img class="crew-photo crew-portrait" src="assets/images/steven-franco.jpg" width="460" height="460" loading="lazy" alt="Retrato de Steven Franco">
+        </article>
+        <article class="crew-card">
+          <div>
+            <p class="crew-role">Integrante</p>
+            <h3>Estudiante 1</h3>
+          </div>
+          <div class="crew-portrait-space" aria-hidden="true"></div>
+        </article>
+        <article class="crew-card">
+          <div>
+            <p class="crew-role">Integrante</p>
+            <h3>Estudiante 2</h3>
+          </div>
+          <div class="crew-portrait-space" aria-hidden="true"></div>
+        </article>
+        <article class="crew-card">
+          <div>
+            <p class="crew-role">Integrante</p>
+            <h3>Estudiante 3</h3>
+          </div>
+          <div class="crew-portrait-space" aria-hidden="true"></div>
+        </article>
+        <article class="crew-card">
+          <div>
+            <p class="crew-role">Integrante</p>
+            <h3>Estudiante 4</h3>
+          </div>
+          <div class="crew-portrait-space" aria-hidden="true"></div>
+        </article>
+      </div>
+      <div class="crew-stack" id="people-grid" hidden></div>
+    </div>
+  </section>
+</main>
+<footer class="orbit-footer" aria-label="Pie de página">
+  <div class="wrap footer-panels">
+    <a class="footer-wordmark" href="#inicio" aria-label="Doodle Smash, volver al inicio"><img src="assets/images/logos/doodle-smash-hero.png" width="1774" height="887" alt="" loading="lazy"></a>
+    <div class="footer-details">
+      <p>Proyecto estudiantil de tenis en realidad virtual.</p>
+      <nav aria-label="Navegación del pie de página">
+        <a href="#proyecto">El proyecto</a><a href="#destinos">Destinos</a><a href="#modos">Modos</a><a href="#galeria">Gameplay</a><a href="#equipo">Equipo</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap footer-meta"><span>Doodle Smash · 2026</span><a href="#inicio">Volver arriba</a></div>
+</footer>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
