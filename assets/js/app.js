@@ -217,3 +217,41 @@ function resetSpacePointer() {
 space.addEventListener('pointerleave', resetSpacePointer);
 finePointer.addEventListener('change', resetSpacePointer);
 motionPreference.addEventListener('change', resetSpacePointer);
+
+const teamStack = document.querySelector('#team-intro');
+const teamCards = [...teamStack.querySelectorAll('.crew-card')];
+const mobileStack = matchMedia('(max-width: 600px) and (prefers-reduced-motion: no-preference)');
+let stackFrame = 0;
+
+function updateTeamStack() {
+  stackFrame = 0;
+  const enabled = mobileStack.matches;
+  const viewportHeight = document.documentElement.clientHeight;
+  const stackBounds = teamStack.getBoundingClientRect();
+  const travel = Math.max(1, stackBounds.height - viewportHeight + 78);
+  const progress = Math.min(1, Math.max(0, (78 - stackBounds.top) / travel));
+  const heights = enabled ? teamCards.map(card => card.offsetHeight) : [];
+
+  teamCards.forEach((card, index) => {
+    const offset = 78 + Math.min(index, 5) * 8;
+    const top = Math.min(offset, viewportHeight - heights[index] - 12);
+    card.style.setProperty('--stack-top', enabled ? top + 'px' : '');
+    const start = index / teamCards.length;
+    const phase = Math.max(0, (progress - start) / (1 - start));
+    const depth = Math.min(teamCards.length - 1 - index, 5) * .018;
+    card.style.transform = enabled ? 'scale(' + (1 - depth * phase) + ')' : '';
+  });
+}
+
+function queueTeamStack() {
+  if (!stackFrame) stackFrame = requestAnimationFrame(updateTeamStack);
+}
+
+window.addEventListener('scroll', () => {
+  if (mobileStack.matches) queueTeamStack();
+}, { passive: true });
+window.addEventListener('resize', queueTeamStack);
+mobileStack.addEventListener('change', queueTeamStack);
+const stackResize = new ResizeObserver(queueTeamStack);
+teamCards.forEach(card => stackResize.observe(card));
+queueTeamStack();

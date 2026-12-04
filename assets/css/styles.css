@@ -326,15 +326,21 @@ h3 { font: 400 clamp(1.85rem, 3.2vw, 3rem)/1 var(--display); letter-spacing: -.0
 @media(max-width:600px){
  .orbit-hero{min-height:0;gap:18px;padding-block:42px}
  .orbit-art{aspect-ratio:1.52}
- .crew-card,.footer-panels{grid-template-columns:1fr}.crew-card,.crew-card:nth-child(2n){position:relative;top:auto}
- .crew-stack{padding-bottom:0}
+ .crew-card,.footer-panels{grid-template-columns:1fr}
+ .crew-card{min-height:285px;gap:16px}
+ .crew-card p{font-size:1rem}
+ .crew-portrait,.crew-portrait-space{width:min(100%, clamp(112px, 22svh, 180px))}
+ .crew-stack{gap:clamp(32px, 9svh, 76px)}
  .footer-panels{min-height:0}
  .footer-details{border-left:0;border-top:1px solid #d2bded40;padding:24px 0;gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.crew-card,.crew-card:nth-child(2n){position:relative;top:auto}.orbit-title,.orbit-moon,.orbit-mars{transition:none;transform:none}}
 @media(min-width:851px){.nav-gameplay{display:none}}
-@media(max-width:600px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
- .crew-card{position:sticky;top:78px}.crew-card:nth-child(2n){position:sticky;top:94px}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+ #team-intro .crew-card {
+   top: var(--stack-top, 78px);
+   transform-origin: top center;
+ }
 }
 @media(max-width:600px){
  .destination-grid{grid-template-columns:minmax(0,1fr)}
