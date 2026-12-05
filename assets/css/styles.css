@@ -13,6 +13,9 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 90px; scrollbar-color: #a48acb var(--night); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body { margin: 0; background: var(--night); color: var(--paper); font: 400 1rem/1.55 var(--body); }
 [hidden] { display: none !important; }
 img, video { display: block; width: 100%; }
@@ -307,6 +310,8 @@ h3 { font: 400 clamp(1.85rem, 3.2vw, 3rem)/1 var(--display); letter-spacing: -.0
 .crew-photo,.crew-emblem{border-radius:12px;overflow:hidden}
 .crew-photo{aspect-ratio:16/10;object-fit:cover}
 .crew-card .crew-role{margin-bottom:6px;font-size:.875rem;font-weight:600;color:var(--ball)}
+.mission-team .crew-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.mission-team .crew-tags li{padding:2px 8px;border:1px solid #bca4db92;border-radius:6px;color:var(--lilac);font-size:.875rem}
 .crew-portrait,.crew-portrait-space{aspect-ratio:1;width:min(100%,300px);justify-self:center}
 .crew-emblem{background:var(--paper);padding:clamp(15px,3vw,38px)}
 .crew-card.person{grid-template-columns:1fr;gap:8px}
